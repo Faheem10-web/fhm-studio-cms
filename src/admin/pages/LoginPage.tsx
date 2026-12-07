@@ -98,7 +98,11 @@ export const LoginPage: React.FC = () => {
             <div className="ad-sg-alert" role="alert">
               <ServerCrash className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                Can’t reach the admin server. Start it with <b>npm run api</b>, then{' '}
+                {import.meta.env.DEV ? (
+                  <>Can’t reach the admin server. Start it with <b>npm run api</b>, then{' '}</>
+                ) : (
+                  <>The admin server isn’t responding. Check the server settings (environment variables), then{' '}</>
+                )}
                 <button type="button" className="underline font-bold" onClick={recheck}>
                   try again
                 </button>
