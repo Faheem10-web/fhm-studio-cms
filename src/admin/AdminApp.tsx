@@ -171,7 +171,7 @@ const Gate: React.FC = () => {
   useEffect(() => {
     const prev = document.body.style.backgroundColor;
     // login and dashboard both follow the chosen theme
-    document.body.style.backgroundColor = signedIn ? (resolved === 'dark' ? '#121010' : '#F4F3EE') : '#08090B';
+    document.body.style.backgroundColor = signedIn ? (resolved === 'dark' ? '#121010' : '#F4F3EE') : resolved === 'dark' ? '#050913' : '#F4FAFE';
     return () => {
       document.body.style.backgroundColor = prev;
     };
