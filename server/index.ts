@@ -458,12 +458,6 @@ const connect = async () => {
   }
 };
 
-/**
- * Admin login from .env (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME).
- * - No account yet → it is created.
- * - Password in .env edited since last start → the account takes the new password.
- * - Otherwise nothing changes, so a password changed in the dashboard is kept.
- */
 const syncAccountFromEnv = async (emailRaw: string | undefined, password: string, name: string, role: Role, label: string) => {
   const email = (emailRaw ?? '').trim().toLowerCase();
   if (!email && !password) return;

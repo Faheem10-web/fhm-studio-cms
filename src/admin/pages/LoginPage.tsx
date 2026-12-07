@@ -4,10 +4,20 @@ import { useAuth } from '../auth';
 import { useAdminTheme } from '../theme';
 import { BRAND } from '../brand';
 
-/** Dev-only autofill (values come from .env via vite.config.ts; empty in production) */
+/**
+ * Autofill:
+ * - on your computer (npm run dev): the admin login from .env
+ * - on the live site: only the VIEW-ONLY demo account (DEMO_EMAIL / DEMO_PASSWORD), if set
+ */
 declare const __DEV_ADMIN_EMAIL__: string;
 declare const __DEV_ADMIN_PASSWORD__: string;
-const DEV_LOGIN = import.meta.env.DEV ? { email: __DEV_ADMIN_EMAIL__, password: __DEV_ADMIN_PASSWORD__ } : null;
+declare const __DEMO_EMAIL__: string;
+declare const __DEMO_PASSWORD__: string;
+const DEV_LOGIN = import.meta.env.DEV
+  ? { email: __DEV_ADMIN_EMAIL__, password: __DEV_ADMIN_PASSWORD__, label: 'Autofill (dev)', demo: false }
+  : __DEMO_EMAIL__ && __DEMO_PASSWORD__
+    ? { email: __DEMO_EMAIL__, password: __DEMO_PASSWORD__, label: 'Autofill demo', demo: true }
+    : null;
 
 /** Soft clouds + faint arcs drawn in SVG (no image files needed) */
 const SkyArt: React.FC = () => (
@@ -152,6 +162,7 @@ export const LoginPage: React.FC = () => {
 
           {DEV_LOGIN && (
             <div className="ad-sg-row">
+              {DEV_LOGIN.demo && <span className="ad-sg-demo-note">Demo account · view only</span>}
               <button
                 type="button"
                 className="ad-sg-link"
@@ -165,7 +176,7 @@ export const LoginPage: React.FC = () => {
                   setPassword(DEV_LOGIN.password);
                 }}
               >
-                Autofill (dev)
+                {DEV_LOGIN.label}
               </button>
             </div>
           )}

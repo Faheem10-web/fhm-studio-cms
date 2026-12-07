@@ -68,6 +68,10 @@ export default defineConfig(({ mode, command }) => {
     define: {
       __DEV_ADMIN_EMAIL__: JSON.stringify(command === 'serve' ? env.ADMIN_EMAIL ?? '' : ''),
       __DEV_ADMIN_PASSWORD__: JSON.stringify(command === 'serve' ? env.ADMIN_PASSWORD ?? '' : ''),
+      // Demo autofill (live site too): only the VIEW-ONLY demo account, never the admin login.
+      // Set DEMO_EMAIL / DEMO_PASSWORD (same values the API uses to create the demo account).
+      __DEMO_EMAIL__: JSON.stringify(env.DEMO_EMAIL ?? ''),
+      __DEMO_PASSWORD__: JSON.stringify(env.DEMO_PASSWORD ?? ''),
     },
     server: {
       proxy: {
