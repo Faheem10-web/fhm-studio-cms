@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type Role = 'super_admin' | 'content_manager' | 'seo_manager' | 'editor';
+/** 'demo' = view-only account (from DEMO_EMAIL / DEMO_PASSWORD), can't change anything */
+export type Role = 'super_admin' | 'content_manager' | 'seo_manager' | 'editor' | 'demo';
 
 export interface AdminRecord {
   id: string;

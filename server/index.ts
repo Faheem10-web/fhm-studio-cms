@@ -120,6 +120,7 @@ const readSession = (req: Request): Session | null => {
 
 /** Which roles may write which content keys (enforced on the server) */
 const canWrite = (role: Role, key: string) => {
+  if (role === 'demo') return false; // demo account is view-only
   if (role === 'super_admin') return true;
   if (key.startsWith('seo.')) return role === 'seo_manager';
   return role === 'content_manager' || role === 'editor';
@@ -182,6 +183,7 @@ app.post('/api/auth/logout', (_req, res) => {
 app.post('/api/auth/password', loginLimiter, requireAuth, async (req, res) => {
   if (ON_VERCEL) return res.status(400).json({ error: 'On Vercel, change ADMIN_PASSWORD in Settings → Environment Variables, then redeploy.' });
   const s = (req as Request & { session: Session }).session;
+  if (s.role === 'demo') return res.status(403).json({ error: 'The demo account is view-only.' });
   const user = findById(s.sub);
   if (!user) return res.status(401).json({ error: 'Please sign in again.' });
   const { currentPassword, newPassword } = req.body ?? {};
@@ -265,7 +267,9 @@ const cloudinaryReady = () => {
 };
 
 const mediaAccess = (req: Request, res: Response, next: NextFunction) => {
-  if (!readSession(req)) return res.status(401).json({ error: 'Please sign in to manage media.' });
+  const ms = readSession(req);
+  if (!ms) return res.status(401).json({ error: 'Please sign in to manage media.' });
+  if (ms.role === 'demo' && req.method !== 'GET') return res.status(403).json({ error: 'The demo account is view-only.' });
   if (!cloudinaryReady())
     return res.status(503).json({ error: 'Cloudinary is not set up yet. Add CLOUDINARY_URL to .env, then restart “npm run api”.' });
   return next();
@@ -460,32 +464,41 @@ const connect = async () => {
  * - Password in .env edited since last start → the account takes the new password.
  * - Otherwise nothing changes, so a password changed in the dashboard is kept.
  */
-const syncAdminFromEnv = async () => {
-  const email = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? '';
-  const name = (process.env.ADMIN_NAME ?? '').trim() || 'FHM Admin';
+const syncAccountFromEnv = async (emailRaw: string | undefined, password: string, name: string, role: Role, label: string) => {
+  const email = (emailRaw ?? '').trim().toLowerCase();
   if (!email && !password) return;
-  if (!EMAIL_RE.test(email)) return console.error('[api] ADMIN_EMAIL in .env is not a valid email - skipped');
-  if (password.length < 10) return console.error('[api] ADMIN_PASSWORD in .env must be at least 10 characters - skipped');
+  if (!EMAIL_RE.test(email)) return console.error(`[api] ${label}_EMAIL is not a valid email - skipped`);
+  if (password.length < 10) return console.error(`[api] ${label}_PASSWORD must be at least 10 characters - skipped`);
   const seed = crypto.createHmac('sha256', JWT_SECRET).update(`${email}\n${password}`).digest('hex');
   const user = findByEmail(email);
   if (!user) {
     createAdmin({
       email,
       name,
-      role: 'super_admin',
+      role,
       passwordHash: await bcrypt.hash(password, 12),
       envSeed: seed,
       // same id + session stamp on every server instance (Vercel runs many), so sign-ins stay valid
       id: `adm_${crypto.createHash('sha256').update(email).digest('hex').slice(0, 12)}`,
       passwordChangedAt: `env-${seed.slice(0, 16)}`,
     });
-    return console.log(`[api] admin account created from .env (${email})`);
+    return console.log(`[api] ${label.toLowerCase()} account created from env (${email})`);
   }
   if (user.envSeed !== seed) {
     setPassword(user.id, await bcrypt.hash(password, 12), { envSeed: seed, name });
-    console.log(`[api] admin password updated from .env (${email})`);
+    console.log(`[api] ${label.toLowerCase()} password updated from env (${email})`);
   }
+};
+
+/**
+ * Accounts from env:
+ * - ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME → full admin
+ * - DEMO_EMAIL / DEMO_PASSWORD (optional)     → view-only demo account (the login page can autofill it)
+ * No account yet → created. Password changed in env → account takes it. Otherwise nothing changes.
+ */
+const syncAdminFromEnv = async () => {
+  await syncAccountFromEnv(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD ?? '', (process.env.ADMIN_NAME ?? '').trim() || 'FHM Admin', 'super_admin', 'ADMIN');
+  await syncAccountFromEnv(process.env.DEMO_EMAIL, process.env.DEMO_PASSWORD ?? '', 'Demo Viewer', 'demo', 'DEMO');
 };
 
 /** First request on a Vercel instance: admin from env + one database connection */
