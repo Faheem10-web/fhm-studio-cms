@@ -20,7 +20,8 @@ export interface AdminRecord {
   envSeed?: string;
 }
 
-const DIR = path.resolve(process.cwd(), 'server', 'data');
+// Vercel functions can only write to /tmp (temporary, per instance)
+const DIR = process.env.VERCEL ? '/tmp/fhm-data' : path.resolve(process.cwd(), 'server', 'data');
 const FILE = path.join(DIR, 'admins.json');
 
 const read = (): AdminRecord[] => {
@@ -44,11 +45,17 @@ export const findByEmail = (email: string) => read().find((a) => a.email === ema
 
 export const findById = (id: string) => read().find((a) => a.id === id);
 
-export const createAdmin = (a: Omit<AdminRecord, 'id' | 'createdAt' | 'passwordChangedAt' | 'envSeed'> & { envSeed?: string }) => {
+export const createAdmin = (\n  a: Omit<AdminRecord, 'id' | 'createdAt' | 'passwordChangedAt' | 'envSeed'> & { envSeed?: string; id?: string; passwordChangedAt?: string },\n) => {
   const list = read();
   if (list.some((x) => x.email === a.email)) throw new Error('An admin with this email already exists.');
   const now = new Date().toISOString();
-  const rec: AdminRecord = { ...a, email: a.email.trim().toLowerCase(), id: `adm_${Date.now().toString(36)}`, createdAt: now, passwordChangedAt: now };
+  const rec: AdminRecord = {
+    ...a,
+    email: a.email.trim().toLowerCase(),
+    id: a.id ?? `adm_${Date.now().toString(36)}`,
+    createdAt: now,
+    passwordChangedAt: a.passwordChangedAt ?? now,
+  };
   write([...list, rec]);
   return rec;
 };

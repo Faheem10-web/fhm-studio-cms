@@ -42,7 +42,8 @@ interface ContentFile {
   updatedAt: string;
 }
 
-const DIR = path.resolve(process.cwd(), 'server', 'data');
+// Vercel functions can only write to /tmp (temporary, per instance)
+const DIR = process.env.VERCEL ? '/tmp/fhm-data' : path.resolve(process.cwd(), 'server', 'data');
 const FILE = path.join(DIR, 'content.json');
 let mem: ContentFile | null = null;
 
@@ -69,6 +70,12 @@ const writeFile = (items: Record<string, SectionValues>) => {
   }
   mem = d;
   return d.updatedAt;
+};
+
+/** On Vercel, files are temporary: saving online needs MongoDB */
+const requirePersistentStore = () => {
+  if (process.env.VERCEL && !useDatabase())
+    throw new StoreUnavailable('To save online, add MONGODB_URI (MongoDB Atlas) in Vercel → Settings → Environment Variables, then redeploy.');
 };
 
 const requireDatabase = () => {
@@ -98,6 +105,7 @@ export const getAllContent = async (): Promise<{ items: Record<string, SectionVa
 };
 
 export const saveContent = async (key: string, values: SectionValues, by: string) => {
+  requirePersistentStore();
   if (!useDatabase()) return writeFile({ ...readFile().items, [key]: values });
   requireDatabase();
   await ContentModel.findOneAndUpdate({ key }, { key, values, updatedBy: by }, { upsert: true });
@@ -105,6 +113,7 @@ export const saveContent = async (key: string, values: SectionValues, by: string
 };
 
 export const deleteContent = async (key: string) => {
+  requirePersistentStore();
   if (!useDatabase()) {
     const items = { ...readFile().items };
     delete items[key];
@@ -116,6 +125,7 @@ export const deleteContent = async (key: string) => {
 };
 
 export const importContent = async (incoming: Record<string, SectionValues>, by: string) => {
+  requirePersistentStore();
   if (!useDatabase()) return writeFile({ ...readFile().items, ...incoming });
   requireDatabase();
   await ContentModel.bulkWrite(

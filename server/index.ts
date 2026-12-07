@@ -22,12 +22,16 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
-import { getAllContent, saveContent, deleteContent, importContent, onDatabaseConnected, contentSource, StoreUnavailable, type SectionValues } from './contentStore.ts';
-import { countAdmins, createAdmin, findByEmail, findById, setPassword, type AdminRecord, type Role } from './userStore.ts';
+import { getAllContent, saveContent, deleteContent, importContent, onDatabaseConnected, contentSource, StoreUnavailable, type SectionValues } from './contentStore.js';
+import { countAdmins, createAdmin, findByEmail, findById, setPassword, type AdminRecord, type Role } from './userStore.js';
 
-const { MONGODB_URI, MONGODB_DB = 'bb11', JWT_SECRET, API_PORT = '4000' } = process.env;
-if (!JWT_SECRET || JWT_SECRET.length < 32) {
-  console.error('Missing JWT_SECRET (at least 32 characters) in .env / environment variables');
+/** On Vercel the API runs as a serverless function (no app.listen, files only in /tmp) */
+const ON_VERCEL = !!process.env.VERCEL;
+const { MONGODB_URI, MONGODB_DB = 'bb11', API_PORT = '4000' } = process.env;
+const JWT_SECRET = process.env.JWT_SECRET ?? '';
+const CONFIG_ERROR = JWT_SECRET.length < 32 ? 'Missing JWT_SECRET (at least 32 characters) in .env / environment variables' : null;
+if (CONFIG_ERROR && !ON_VERCEL) {
+  console.error(CONFIG_ERROR);
   process.exit(1);
 }
 if (!MONGODB_URI) console.warn('[api] MONGODB_URI not set - edit history is off (content is still saved on the server)');
@@ -61,6 +65,21 @@ app.use('/api', helmet());
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
 app.use(express.json({ limit: '25mb' })); // content can hold compressed data-URL images (fallback when Cloudinary is unavailable)
 app.use(cookieParser());
+
+// Serverless (Vercel): set up the admin account + database on the first request, then reuse
+let ready: Promise<void> | null = null;
+app.use('/api', async (_req, res, next) => {
+  if (CONFIG_ERROR) return res.status(503).json({ error: `Server not configured: ${CONFIG_ERROR}` });
+  if (!ON_VERCEL) return next();
+  try {
+    await (ready ??= initServerless());
+  } catch (e) {
+    console.error('[api] startup failed:', (e as Error).message);
+  }
+  // database not reachable yet: try again on the next request
+  if (MONGODB_URI && mongoose.connection.readyState !== 1) ready = null;
+  next();
+});
 
 const KEY_RE = /^[a-z0-9][a-z0-9.\-]{0,79}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -131,6 +150,7 @@ app.get('/api/auth/status', (req, res) => {
 });
 
 app.post('/api/auth/setup', loginLimiter, async (req, res) => {
+  if (ON_VERCEL) return res.status(400).json({ error: 'On Vercel, set ADMIN_EMAIL and ADMIN_PASSWORD in Settings → Environment Variables, then redeploy.' });
   if (countAdmins() > 0) return res.status(403).json({ error: 'An admin already exists.' });
   const { email, name, password } = req.body ?? {};
   if (typeof email !== 'string' || !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Enter a valid email.' });
@@ -160,6 +180,7 @@ app.post('/api/auth/logout', (_req, res) => {
 });
 
 app.post('/api/auth/password', loginLimiter, requireAuth, async (req, res) => {
+  if (ON_VERCEL) return res.status(400).json({ error: 'On Vercel, change ADMIN_PASSWORD in Settings → Environment Variables, then redeploy.' });
   const s = (req as Request & { session: Session }).session;
   const user = findById(s.sub);
   if (!user) return res.status(401).json({ error: 'Please sign in again.' });
@@ -449,7 +470,16 @@ const syncAdminFromEnv = async () => {
   const seed = crypto.createHmac('sha256', JWT_SECRET).update(`${email}\n${password}`).digest('hex');
   const user = findByEmail(email);
   if (!user) {
-    createAdmin({ email, name, role: 'super_admin', passwordHash: await bcrypt.hash(password, 12), envSeed: seed });
+    createAdmin({
+      email,
+      name,
+      role: 'super_admin',
+      passwordHash: await bcrypt.hash(password, 12),
+      envSeed: seed,
+      // same id + session stamp on every server instance (Vercel runs many), so sign-ins stay valid
+      id: `adm_${crypto.createHash('sha256').update(email).digest('hex').slice(0, 12)}`,
+      passwordChangedAt: `env-${seed.slice(0, 16)}`,
+    });
     return console.log(`[api] admin account created from .env (${email})`);
   }
   if (user.envSeed !== seed) {
@@ -458,10 +488,28 @@ const syncAdminFromEnv = async () => {
   }
 };
 
-// Coolify/hosting sets PORT; locally the API uses API_PORT (4000)
-const PORT = Number(process.env.PORT || API_PORT);
-app.listen(PORT, async () => {
-  console.log(`[api] listening on http://localhost:${PORT}`);
+/** First request on a Vercel instance: admin from env + one database connection */
+async function initServerless() {
   await syncAdminFromEnv().catch((e) => console.error('[api] admin sync failed:', (e as Error).message));
-  connect();
-});
+  if (MONGODB_URI && mongoose.connection.readyState !== 1) {
+    try {
+      await mongoose.connect(MONGODB_URI, { dbName: MONGODB_DB, serverSelectionTimeoutMS: 8000 });
+      await onDatabaseConnected();
+    } catch (e) {
+      console.error('[api] MongoDB connection failed:', (e as Error).name);
+    }
+  }
+}
+
+// Locally / on a normal host: start the server. On Vercel the function runtime calls the app.
+if (!ON_VERCEL) {
+  // Coolify/hosting sets PORT; locally the API uses API_PORT (4000)
+  const PORT = Number(process.env.PORT || API_PORT);
+  app.listen(PORT, async () => {
+    console.log(`[api] listening on http://localhost:${PORT}`);
+    await syncAdminFromEnv().catch((e) => console.error('[api] admin sync failed:', (e as Error).message));
+    connect();
+  });
+}
+
+export default app;
