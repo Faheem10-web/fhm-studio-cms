@@ -45,7 +45,9 @@ export const findByEmail = (email: string) => read().find((a) => a.email === ema
 
 export const findById = (id: string) => read().find((a) => a.id === id);
 
-export const createAdmin = (\n  a: Omit<AdminRecord, 'id' | 'createdAt' | 'passwordChangedAt' | 'envSeed'> & { envSeed?: string; id?: string; passwordChangedAt?: string },\n) => {
+export const createAdmin = (
+  a: Omit<AdminRecord, 'id' | 'createdAt' | 'passwordChangedAt' | 'envSeed'> & { envSeed?: string; id?: string; passwordChangedAt?: string },
+) => {
   const list = read();
   if (list.some((x) => x.email === a.email)) throw new Error('An admin with this email already exists.');
   const now = new Date().toISOString();
