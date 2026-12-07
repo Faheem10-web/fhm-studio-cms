@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(350 65% 46%)"/><stop offset="1" stop-color="hsl(370 72% 18%)"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="28.000000000000004" flood-color="#000" flood-opacity="0.38"/></filter>
+  </defs>
+  <g filter="url(#sh)"><rect x="96" y="96" width="608" height="608" rx="145.92" fill="url(#bg)"/></g>
+  <rect x="96" y="96" width="608" height="608" rx="145.92" fill="url(#shine)"/>
+  <rect x="126.4" y="126.4" width="547.2" height="547.2" rx="121.60000000000001" fill="none" stroke="#FFF4E4" stroke-opacity="0.25" stroke-width="4"/>
+  <g transform="translate(272.32 217.60000000000002) scale(10.639999999999999)" fill="none" stroke="#FFF4E4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+  <text x="400" y="582.4000000000001" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="45.6" letter-spacing="12.16" fill="#FFF4E4" text-anchor="middle">SIGNATURE</text>
+  <rect x="351.36" y="612.8" width="97.28" height="7.296" rx="3.648" fill="#F2B33D"/>
+</svg>

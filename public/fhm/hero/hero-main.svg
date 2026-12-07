@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(155 52% 32%)"/><stop offset="1" stop-color="hsl(173 62% 11%)"/></linearGradient>
+    <radialGradient id="gl" cx="0.78" cy="0.18" r="0.7"><stop offset="0" stop-color="hsl(145 70% 58%)" stop-opacity="0.42"/><stop offset="1" stop-color="hsl(145 70% 58%)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gl2" cx="0.1" cy="0.95" r="0.6"><stop offset="0" stop-color="#F2B33D" stop-opacity="0.22"/><stop offset="1" stop-color="#F2B33D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0.06"/></linearGradient>
+    <pattern id="dots" width="45" height="45" patternUnits="userSpaceOnUse"><circle cx="22.5" cy="22.5" r="2.8" fill="#fff" fill-opacity="0.16"/></pattern>
+    <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="20" stdDeviation="30" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <rect width="1600" height="1000" fill="url(#gl)"/>
+  <rect width="1600" height="1000" fill="url(#gl2)"/>
+  <circle cx="800" cy="460" r="350" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="3"/>
+  <circle cx="800" cy="460" r="500" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="3" stroke-dasharray="10 14"/>
+  <g transform="translate(1180 560) rotate(-12) scale(20.833333333333332)" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+  <g filter="url(#sh)">
+    <circle cx="800" cy="460" r="200" fill="url(#glass)" stroke="#fff" stroke-opacity="0.35" stroke-width="4"/>
+  </g>
+  <g transform="translate(695 355) scale(8.75)" fill="none" stroke="#FFF4E4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+  
+  <g transform="translate(70 70)">
+    <rect width="85" height="85" rx="22.1" fill="#8F1D2C" stroke="rgba(255,244,228,0.35)" stroke-width="2.55"/>
+    <text x="42.5" y="54.4" font-family="'Segoe UI Black', 'Arial Black', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="30.599999999999998" letter-spacing="-1.7" fill="#FFF4E4" text-anchor="middle">FHM</text>
+  </g>
+  <text x="180" y="126" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="8" fill="#FFF4E4" fill-opacity="0.9">FHM STUDIO</text>
+  <text x="70" y="850" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="-1" fill="#FFFFFF">Welcome to FHM Studio</text>
+  <rect x="70" y="900" width="60" height="8" rx="4" fill="#F2B33D"/>
+  <text x="150" y="912" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="4" fill="#FFF4E4" fill-opacity="0.75">PREMIUM EXPERIENCE</text>
+</svg>

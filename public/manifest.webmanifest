@@ -1,0 +1,17 @@
+{
+  "name": "FHM Studio - Admin Dashboard",
+  "short_name": "FHM Studio",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#291B17",
+  "theme_color": "#8F1D2C",
+  "description": "Manage your website's pages, products, photos and SEO.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

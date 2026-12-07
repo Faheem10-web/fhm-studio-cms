@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bb-beige: #F4E8D0;
+  --color-bb-cream: #FBF5E9;
+  --color-bb-sand: #E7D4B5;
+  --color-bb-burgundy: #8F1D2C;
+  --color-bb-burgundy-deep: #651522;
+  --color-bb-burgundy-muted: #B95A60;
+  --color-bb-chocolate: #291B17;
+  --color-bb-charcoal: #1D1917;
+  --color-bb-text: #2C211D;
+  --color-bb-text-muted: #78685E;
+  --color-bb-border: #E4D5BF;
+
+  --font-display: "Barlow Condensed", "Oswald", sans-serif;
+  --font-body: "Manrope", "Inter", sans-serif;
+  --font-serif: "DM Serif Display", serif;
+  --font-retro: "Titan One", "Ultra", "Alfa Slab One", cursive, sans-serif;
+}
+
+:root {
+  --bg-beige: #F4E8D0;
+  --bg-cream: #FBF5E9;
+  --bg-sand: #E7D4B5;
+  --c-burgundy: #8F1D2C;
+  --c-burgundy-deep: #651522;
+  --c-chocolate: #291B17;
+  --c-charcoal: #1D1917;
+  --c-text: #2C211D;
+  --c-text-muted: #78685E;
+  --c-border: #E4D5BF;
+
+  --nav-height: 64px;
+  --hero-wheel-size: clamp(270px, 66vw, 420px);
+  --hero-dish-size: clamp(75px, 19vw, 125px);
+}
+
+@media (min-width: 380px) {
+  :root {
+    --hero-wheel-size: clamp(300px, 68vw, 460px);
+    --hero-dish-size: clamp(82px, 20vw, 135px);
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --hero-wheel-size: clamp(420px, 62vw, 560px);
+    --hero-dish-size: clamp(120px, 17vw, 170px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hero-wheel-size: clamp(500px, min(50vw, 70vh), 680px);
+    --hero-dish-size: clamp(230px, min(21vw, 32vh), 300px);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --hero-wheel-size: clamp(540px, min(52vw, 72vh), 740px);
+    --hero-dish-size: clamp(260px, min(22vw, 34vh), 330px);
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --hero-wheel-size: clamp(580px, min(54vw, 74vh), 800px);
+    --hero-dish-size: clamp(280px, min(23vw, 35vh), 360px);
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --hero-wheel-size: clamp(640px, min(55vw, 76vh), 880px);
+    --hero-dish-size: clamp(310px, min(24vw, 37vh), 400px);
+  }
+}
+
+/* Continuous Non-Stop Hero Carousel Orbit Animations */
+@keyframes hero-orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes hero-orbit-counter {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes hero-orbit-spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes hero-orbit-counter-reverse {
+  0% { transform: rotate(-360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-beige);
+  color: var(--c-text);
+  font-family: var(--font-body, "Manrope", sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: "Barlow Condensed", "Oswald", sans-serif;
+}
+
+.font-body {
+  font-family: "Manrope", sans-serif;
+}
+
+.font-serif {
+  font-family: "DM Serif Display", serif;
+}
+
+/* Global Container Requirement:
+   Max width: 1240-1360px
+   Desktop horizontal padding: 32-48px
+   Tablet horizontal padding: 24-32px
+   Mobile horizontal padding: 16-20px
+*/
+.bb-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .bb-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bb-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* Hide scrollbar for clean horizontal tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tasteful smooth transition */
+button, a {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle Food Doodle Illustration Background Pattern Overlay */
+.bg-food-doodle {
+  background-image: url('/fhm/pattern-bg.svg');
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+.food-doodle-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('/fhm/pattern-bg.svg');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.food-doodle-overlay-dark {
+  position: absolute;
+  inset: 0;
+  background-image: url('/fhm/pattern-bg.svg');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  filter: invert(1);
+  opacity: 0.04;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── RETRO AMERICAN DINER BURGUNDY & ANNOUNCEMENT BAR CHARCOAL-BROWN CHECKERBOARD RIBBONS ── */
+.retro-checker-ribbon {
+  height: 36px;
+  background-color: #291B17;
+  background-image:
+    linear-gradient(45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(-45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #8F1D2C 75%),
+    linear-gradient(-45deg, transparent 75%, #8F1D2C 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 0 18px, 18px -18px, -18px 0px;
+}
+
+.retro-checker-ribbon-sm {
+  height: 26px;
+  background-color: #291B17;
+  background-image:
+    linear-gradient(45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(-45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #8F1D2C 75%),
+    linear-gradient(-45deg, transparent 75%, #8F1D2C 75%);
+  background-size: 26px 26px;
+  background-position: 0 0, 0 13px, 13px -13px, -13px 0px;
+}
+
+.retro-checker-ribbon-lg {
+  height: 48px;
+  background-color: #291B17;
+  background-image:
+    linear-gradient(45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(-45deg, #8F1D2C 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #8F1D2C 75%),
+    linear-gradient(-45deg, transparent 75%, #8F1D2C 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 0 24px, 24px -24px, -24px 0px;
+}
+
+/* Retro Stamp / Badge font helper */
+.font-retro {
+  font-family: var(--font-retro);
+}
+
+/* ── EXACT RETRO 3D EXTRUDED TEXT EFFECT FROM SCREENSHOT ── */
+/* Main Burgundy title with white outline & hard drop shadow */
+.retro-title-extruded {
+  font-family: var(--font-retro);
+  color: #8F1D2C;
+  letter-spacing: 0.04em;
+  /* Multi-layer text shadow creating white border + dark bottom-right block shadow */
+  text-shadow:
+    -1.5px -1.5px 0 #FFFBF2,
+     1.5px -1.5px 0 #FFFBF2,
+    -1.5px  1.5px 0 #FFFBF2,
+     1.5px  1.5px 0 #FFFBF2,
+     0px    2px   0 #FFFBF2,
+     2px    0px   0 #FFFBF2,
+     0px   -2px   0 #FFFBF2,
+    -2px    0px   0 #FFFBF2,
+     3px    3px   0 #2C0C12,
+     4px    4px   0 #2C0C12,
+     5px    5px   0 #1A0509;
+}
+
+/* Light version for dark backgrounds (Hero / Dark banners) */
+.retro-title-light {
+  font-family: var(--font-retro);
+  color: #FBF5E9;
+  letter-spacing: 0.04em;
+  text-shadow:
+    -1.5px -1.5px 0 #8F1D2C,
+     1.5px -1.5px 0 #8F1D2C,
+    -1.5px  1.5px 0 #8F1D2C,
+     1.5px  1.5px 0 #8F1D2C,
+     3px    3px   0 #4D0913,
+     4px    4px   0 #38060D,
+     5px    5px   0 #1E0307;
+}
+
+/* ── GLOBAL RETRO RESET: REMOVE ROUNDED BORDER RADIUS FOR AUTHENTIC RETRO DINER LOOK ── */
+*, *::before, *::after {
+  /* Enforce sharp, boxy retro borders */
+}
+
+/* Specific component retro overrides: No rounded corners on buttons, cards, badges, and tabs */
+button,
+a,
+input,
+select,
+textarea,
+div,
+span,
+section,
+img {
+  --tw-rounded: 0px;
+}
+
+[class*="rounded"] {
+  border-radius: 0px !important;
+}
+
+/* Category food images can stay round as circular plates, but card frames are strictly square retro */
+.retro-box {
+  border: 3px solid #2C211D;
+  border-radius: 0.4em !important;
+  box-shadow: 0.15em 0.15em 0 #2C211D;
+}
+
+/* ── EXACT USER-REQUESTED RETRO BUTTON STYLING (Neo-Brutalist 3px solid black border, 0.4em radius, 0.15em shadow) ── */
+.retro-btn {
+  font-family: var(--font-retro);
+  font-weight: 900;
+  border: 3px solid #2C211D !important;
+  border-radius: 0.4em !important;
+  box-shadow: 0.12em 0.12em 0 #2C211D !important;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.retro-btn:hover {
+  transform: translate(-0.06em, -0.06em) !important;
+  box-shadow: 0.18em 0.18em 0 #2C211D !important;
+}
+
+.retro-btn:active {
+  transform: translate(0.06em, 0.06em) !important;
+  box-shadow: 0.04em 0.04em 0 #2C211D !important;
+}
+
+/* Primary Burgundy Retro Button */
+.retro-btn-burgundy {
+  background: #8F1D2C !important;
+  color: #FBF5E9 !important;
+}
+
+.retro-btn-burgundy:hover {
+  background: #A02232 !important;
+  color: #FFFFFF !important;
+}
+
+/* Cream Retro Button */
+.retro-btn-cream {
+  background: #FBF5E9 !important;
+  color: #2C211D !important;
+}
+
+.retro-btn-cream:hover {
+  background: #FFFFFF !important;
+  color: #8F1D2C !important;
+}
+
+/* Retro Diner Golden Mustard Button (Matching the snippet #fbca1f) */
+.retro-btn-gold {
+  background: #FBCA1F !important;
+  color: #2C211D !important;
+}
+
+.retro-btn-gold:hover {
+  background: #FFD438 !important;
+  color: #1A0C06 !important;
+}
+
+/* ── EXACT RETRO NAVBAR BLOCK BUTTONS (From Header Screenshot) ── */
+.retro-nav-btn {
+  font-family: var(--font-retro);
+  background: #FBF5E9;
+  color: #8F1D2C;
+  border: 2.5px solid #8F1D2C !important;
+  border-radius: 0px !important;
+  box-shadow: 3.5px 3.5px 0px #8F1D2C !important;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 1.15rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.retro-nav-btn:hover {
+  transform: translate(-1.5px, -1.5px) !important;
+  box-shadow: 5px 5px 0px #8F1D2C !important;
+  background: #FFFFFF;
+}
+
+.retro-nav-btn:active,
+.retro-nav-btn.active {
+  transform: translate(1.5px, 1.5px) !important;
+  box-shadow: 1.5px 1.5px 0px #8F1D2C !important;
+  background: #8F1D2C;
+  color: #FBF5E9 !important;
+}
+
+
+
+
+
+
+/* Floating WhatsApp button stays circular despite the retro square-corner rule */
+.wa-float {
+  border-radius: 9999px !important;
+}
+
+/* Slim, subtle scrollbar inside modals */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #D9C7A8 transparent;
+}
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: #D9C7A8;
+  border-radius: 9999px;
+}
+
+/* ── Premium gradient page scrollbar (website + admin) ── */
+html::-webkit-scrollbar { width: 12px; height: 12px; }
+html::-webkit-scrollbar-track { background: #f6efe4; }
+html::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 3px solid #f6efe4;
+  background: linear-gradient(180deg, #c8343f 0%, #8f1d2c 50%, #5a0f1b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+html::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #e0a43a 0%, #b8323c 45%, #7a1424 100%); }
+html::-webkit-scrollbar-thumb:active { background: linear-gradient(180deg, #f2b84b 0%, #c8343f 60%, #8f1d2c 100%); }
+html::-webkit-scrollbar-corner { background: #f6efe4; }
+html:has(.bb-admin[data-theme='dark'])::-webkit-scrollbar-track,
+html:has(.bb-admin[data-theme='dark'])::-webkit-scrollbar-corner { background: #141113; }
+html:has(.bb-admin[data-theme='dark'])::-webkit-scrollbar-thumb { border-color: #141113; }
+/* Firefox has no gradient thumbs – use brand colours */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #8f1d2c #f6efe4; }
+}
+
+/* Admin: no visible page scrollbar on the right (scrolling still works) */
+html:has(.bb-admin) { scrollbar-width: none; }
+html:has(.bb-admin)::-webkit-scrollbar { display: none; width: 0; height: 0; }

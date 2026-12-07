@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(293 52% 32%)"/><stop offset="1" stop-color="hsl(311 62% 11%)"/></linearGradient>
+    <radialGradient id="gl" cx="0.78" cy="0.18" r="0.7"><stop offset="0" stop-color="hsl(283 70% 58%)" stop-opacity="0.42"/><stop offset="1" stop-color="hsl(283 70% 58%)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gl2" cx="0.1" cy="0.95" r="0.6"><stop offset="0" stop-color="#F2B33D" stop-opacity="0.22"/><stop offset="1" stop-color="#F2B33D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0.06"/></linearGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.2399999999999998" fill="#fff" fill-opacity="0.16"/></pattern>
+    <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#dots)"/>
+  <rect width="800" height="800" fill="url(#gl)"/>
+  <rect width="800" height="800" fill="url(#gl2)"/>
+  <circle cx="400" cy="368" r="280" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="2.4"/>
+  <circle cx="400" cy="368" r="400" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="2.4" stroke-dasharray="8 11.200000000000001"/>
+  <g transform="translate(464 448) rotate(-12) scale(16.666666666666668)" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></g>
+  <g filter="url(#sh)">
+    <circle cx="400" cy="368" r="160" fill="url(#glass)" stroke="#fff" stroke-opacity="0.35" stroke-width="3.2"/>
+  </g>
+  <g transform="translate(316 284) scale(7)" fill="none" stroke="#FFF4E4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></g>
+  
+  <g transform="translate(56.00000000000001 56.00000000000001)">
+    <rect width="68" height="68" rx="17.68" fill="#8F1D2C" stroke="rgba(255,244,228,0.35)" stroke-width="2.04"/>
+    <text x="34" y="43.52" font-family="'Segoe UI Black', 'Arial Black', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="24.48" letter-spacing="-1.36" fill="#FFF4E4" text-anchor="middle">FHM</text>
+  </g>
+  <text x="144" y="100.80000000000001" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="6.4" fill="#FFF4E4" fill-opacity="0.9">FHM STUDIO</text>
+  <text x="56.00000000000001" y="680" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="49.6" letter-spacing="-0.8" fill="#FFFFFF">Loved</text>
+  <rect x="56.00000000000001" y="720" width="48" height="6.4" rx="3.2" fill="#F2B33D"/>
+  <text x="120" y="729.6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="24" letter-spacing="3.2" fill="#FFF4E4" fill-opacity="0.75">BY CUSTOMERS</text>
+</svg>
